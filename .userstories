@@ -1,0 +1,47 @@
+# User stories – Delfinen
+
+Prioritet: 1 er vigtigst. Estimat i story points. Status: ✅ færdig, ⬜ ikke nået.
+Tider registreres i hundrededele sekund, fx 1:05.32.
+
+## Beslutninger
+- Alder regnes ud fra fødselsdato den dag, programmet bruges. Junior er under 18, senior er 18 og derover. Rabat gives fra 60 år.
+- Rabat (25 %) gives kun til aktive seniorer. Passive betaler altid 500 kr.
+- Et nyt medlem står som ikke-betalt (i restance), til kassereren registrerer betaling.
+- Medlemsnumre tildeles af systemet og bruges aldrig igen.
+
+## Formand
+
+| # | Krav | User story | Acceptkriterier | Prio | Est. | Status |
+|---|---|---|---|---|---|---|
+| 1 | F1 | Som formand vil jeg oprette et medlem med navn, fødselsdato og aktivitetsform, så klubben har styr på sine medlemmer. | Givet navn, gyldig fødselsdato og "aktiv motionist", når jeg opretter, så står medlemmet på listen.<br>Givet en ugyldig fødselsdato (fx 31-02-2000), når jeg opretter, så får jeg en fejlbesked, og intet oprettes.<br>Givet et tomt navn, når jeg opretter, så får jeg en fejlbesked. | 1 | 5 | ⬜ |
+| 2 | F2 | Som formand vil jeg vælge én eller flere discipliner, når jeg opretter en konkurrencesvømmer, så træneren ved, hvad svømmeren er aktiv i. | Givet en konkurrencesvømmer med crawl og butterfly, når jeg opretter, så har svømmeren begge discipliner.<br>Givet ingen valgte discipliner, når jeg opretter en konkurrencesvømmer, så afvises det med en fejlbesked. | 1 | 3 | ⬜ |
+| 3 | F3 | Som formand vil jeg, at hvert nyt medlem automatisk får et unikt medlemsnummer, så medlemmer kan findes entydigt. | Givet tre nye medlemmer, så har de tre forskellige numre.<br>Givet at det højeste nummer er 5 og programmet er genstartet, når jeg opretter et medlem, så får det et nummer, der ikke er brugt før. | 1 | 2 | ⬜ |
+| 4 | F4 | Som formand vil jeg se alle medlemmer med medlemsnummer, navn, alder, junior/senior og aktivitetsform, så jeg har overblik. | Givet et medlem, der fylder 18 i dag, så vises alder 18 og senior.<br>Givet et medlem på 17, så vises junior.<br>Givet et passivt medlem, så vises aktivitetsform passiv.<br>Givet ingen medlemmer, så vises en tom liste uden fejl. | 1 | 3 | ⬜ |
+
+## Kasserer
+
+| # | Krav | User story | Acceptkriterier | Prio | Est. | Status |
+|---|---|---|---|---|---|---|
+| 5 | F5 | Som kasserer vil jeg se hvert medlems årlige kontingent, så jeg ved, hvad de skal betale. | Givet en aktiv på 17 år, så er kontingentet 1000 kr.<br>Givet en aktiv på 18 år, så er det 1600 kr.<br>Givet en aktiv på 59 år, så er det 1600 kr.<br>Givet en aktiv, der fylder 60 i dag, så er det 1200 kr.<br>Givet et passivt medlem på 10 år eller 70 år, så er det 500 kr. | 1 | 5 | ⬜ |
+| 6 | F6 | Som kasserer vil jeg se den forventede samlede kontingentindtægt, så jeg kan planlægge økonomien. | Givet en aktiv junior (1000), en aktiv senior (1600) og en passiv (500), når jeg ser summen, så er den 3100 kr., uanset om de har betalt. | 2 | 2 | ⬜ |
+| 7 | F7 | Som kasserer vil jeg registrere, at et medlem har betalt årets kontingent, så restancen er opdateret. | Givet et medlem i restance, når jeg registrerer betaling, så er medlemmet ikke længere i restance.<br>Givet et medlemsnummer, der ikke findes, når jeg registrerer betaling, så får jeg en fejlbesked. | 1 | 3 | ⬜ |
+| 8 | F8 | Som kasserer vil jeg se medlemmer i restance med medlemsnummer, navn og skyldigt beløb, så jeg kan rykke dem. | Givet 2 medlemmer, der ikke har betalt (en aktiv senior og en passiv), og 5 der har, så viser listen præcis 2 med beløbene 1600 og 500.<br>Givet et nyt medlem, så står det i restance.<br>Givet ingen i restance, så vises en tom liste uden fejl. | 1 | 3 | ⬜ |
+
+## Træner
+
+| # | Krav | User story | Acceptkriterier | Prio | Est. | Status |
+|---|---|---|---|---|---|---|
+| 9 | F9 | Som træner vil jeg se juniorholdet og seniorholdet hver for sig med svømmernes discipliner, så jeg ved, hvem der er på holdene. | Givet konkurrencesvømmere på 17 og 18 år, så vises 17-årige på juniorholdet og 18-årige på seniorholdet med deres discipliner.<br>Givet motionister og passive medlemmer, så vises de ikke på holdene. | 2 | 3 | ⬜ |
+| 10 | F10 | Som træner vil jeg registrere en træningstid med dato for en svømmer i en disciplin, så bedste tid er opdateret. | Givet en bedste crawl-tid på 1:05.32, når jeg registrerer 1:03.10, så er 1:03.10 ny bedste tid med dato.<br>Givet en bedste tid på 1:05.32, når jeg registrerer 1:07.00, så beholdes 1:05.32, og jeg får besked.<br>Givet en disciplin, svømmeren ikke er aktiv i, så afvises det.<br>Givet en tid skrevet som "abc", så får jeg en fejlbesked. | 2 | 5 | ⬜ |
+| 11 | F11 | Som træner vil jeg registrere et stævneresultat (stævne, dato, disciplin, placering, tid), så vi kan følge konkurrencerne. | Givet en konkurrencesvømmer aktiv i crawl, når jeg registrerer 2. plads og tiden 1:04.50, så gemmes stævne, dato, disciplin, placering og tid.<br>Givet en disciplin, svømmeren ikke er aktiv i, så afvises det.<br>Givet en ugyldig placering (fx 0 eller bogstaver), så får jeg en fejlbesked. | 2 | 3 | ⬜ |
+| 12 | F12 | Som træner vil jeg se én konkurrencesvømmers resultater, så jeg kan vurdere hende. | Givet en svømmer med bedste tid i crawl og et stævneresultat, så vises bedste tid med dato pr. disciplin og alle stævneresultater.<br>Givet et medlemsnummer, der ikke findes, så får jeg en fejlbesked. | 2 | 3 | ⬜ |
+| 13 | F13 | Som træner vil jeg vælge en disciplin og se top 5 for juniorer og for seniorer, så jeg kan udtage svømmere til stævner. | Givet 7 juniorer med crawl-tider, så vises de 5 hurtigste, hurtigste øverst, med navn, tid og dato.<br>Givet en svømmer med flere tider, så står hun kun én gang med sin bedste.<br>Givet kun 3 svømmere med tid, så vises 3.<br>Givet en svømmer uden tid i disciplinen, så vises hun ikke.<br>Givet juniorer og seniorer, så er listerne adskilt. | 2 | 5 | ⬜ |
+
+## Alle
+
+| # | Krav | User story | Acceptkriterier | Prio | Est. | Status |
+|---|---|---|---|---|---|---|
+| 14 | F14 | Som kasserer vil jeg, at betalinger og medlemmer stadig er der, når programmet har været lukket, så ingen data går tabt. (Gælder også resultater.) | Givet 3 medlemmer, en betaling og et resultat, når programmet lukkes og startes igen, så findes alt.<br>Givet at datafilen mangler, så starter programmet med en tom klub. | 1 | 5 | ⬜ |
+| 15 | Robusthed | Som bruger vil jeg, at programmet ikke går ned ved forkert input, så jeg kan arbejde trygt. | Givet bogstaver, hvor der skal stå et tal, så får jeg en fejlbesked, og menuen vises igen.<br>Givet et medlemsnummer, der ikke findes, så får jeg en fejlbesked. | 1 | 3 | ⬜ |
+| 16 | Test | Som gruppe vil vi have JUnit 5-tests af kontingentberegningen, så reglerne er sikre. | Tests for alle fire takster og grænserne 17/18 og 59/60 år er grønne.<br>Gerne også tests af top 5 og restanceliste. | 1 | 3 | ⬜ |
+| 17 | Eksempeldata | Som gruppe vil vi have eksempeldata, så programmet kan afprøves med det samme. | Givet en frisk klon af repoet, så indeholder datafilerne mindst 10 medlemmer af alle slags, heraf konkurrencesvømmere med tider. | 1 | 2 | ⬜ |
