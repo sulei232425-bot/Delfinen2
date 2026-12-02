@@ -1,9 +1,15 @@
+# IntelliJ
 .idea/
 *.iml
 *.ipr
 *.iws
+
+# Compiled output
 out/
+*.class
 target/
 build/
+
+# OS
 .DS_Store
 Thumbs.db
