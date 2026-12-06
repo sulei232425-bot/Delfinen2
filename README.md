@@ -3,10 +3,8 @@
 Administrationsprogram til svømmeklubben Delfinen: medlemmer, kontingent, restance og svømmeresultater. Semestrets eksamensprojekt.
 
 ## Gruppe
-- Fornavn (GitHub: brugernavn)
-- Fornavn (GitHub: brugernavn)
-- Fornavn (GitHub: brugernavn)
-- Fornavn (GitHub: brugernavn)
+- Amin 
+-  Suleiman/ github-sulei232425-bot
 
 ## Links
 - 
